@@ -4178,3 +4178,34 @@ nav a.active::after {
     display: none;
   }
 }
+.cat-companion,
+.scene-cat,
+.pet-link {
+    touch-action: manipulation;
+    pointer-events: auto;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.cat-companion img,
+.kitty-sprite,
+.cat-message {
+    pointer-events: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .cat-companion:hover .kitty-sprite {
+        transform: none;
+    }
+
+    .cat-companion:hover,
+    .scene-cat:hover,
+    .pet-link:hover {
+        filter: none;
+    }
+
+    .scene-cat {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
