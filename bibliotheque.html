@@ -1,6 +1,82 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1c1727"><link rel="icon" href="assets/favicon.png" type="image/png"><meta name="description" content="Wyn's digital space — software, hardware, and everything purple."><title>Bibliothèque | Wyn’s Digital Space</title><link rel="stylesheet" href="style.css"><script>try{if(localStorage.getItem("wyn-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script><script src="script.js" defer></script></head>
-<body class="detail-body" data-page="projects.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas><header class="nav"><div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a><nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html" class="active" aria-current="page">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button><button class="command" id="cmd" title="Open quick navigation"><span>⌘</span> <kbd>K</kbd></button><button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header>
-<main id="main" class="page-main"><section class="wrap detail-page"><div class="breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span>Bibliothèque</span></div><div class="detail-grid"><div class="detail-copy"><div class="eyebrow">Web · First Laravel project</div><h1>Bibliothèque<em>.</em></h1><p class="detail-description">My first Laravel project: a mini application for borrowing books.</p><div class="tags"><span>Laravel</span><span>JavaScript</span></div><div class="hero-actions"><a class="primary" href="https://github.com/aVeryTinySoapy/Bibliotheque" target="_blank" rel="noopener">View GitHub repository</a><a class="secondary" href="projects.html">All projects</a></div></div><div class="detail-visual"><div class="project-visual books" aria-hidden="true"><div class="mini-label">LIBRARY / WEB</div><div class="bookcase"><div class="book"><b>01</b><span>borrow.</span></div><div class="book"><b>02</b><span>read.</span></div><div class="book"><b>03</b><span>return.</span></div></div><span class="corner">✧</span></div><div class="visual-caption">Concept illustration · Bibliothèque</div></div></div><div class="detail-bottom"><div class="focus-panel"><h2>Project focus</h2><ul><li><span aria-hidden="true">✦</span>Book borrowing workflow</li><li><span aria-hidden="true">✦</span>An early exploration of Laravel web development</li></ul></div><div class="more-panel"><h2>Explore another project</h2><div class="related"><a href="enviroflow.html"><span>EnviroFlow Detect</span><span aria-hidden="true">✧</span></a><a href="schoolelect.html"><span>SchoolElect</span><span aria-hidden="true">✧</span></a><a href="helpdesk.html"><span>IT Help Desk</span><span aria-hidden="true">✧</span></a></div></div></div></section></main><footer class="wrap footer"><span>© <span id="year">2026</span> Wyn · built with HTML, CSS & JS <span class="footer-heart">♡</span></span><a href="contact.html">Get in touch</a></footer><dialog id="command-dialog" class="dialog palette"><button class="close" data-close="command-dialog" aria-label="Close quick navigation">×</button><h3>Quick navigation</h3><input id="command-search" placeholder="Search destinations…" aria-label="Search destinations"><div id="command-items"></div><p class="muted">Esc to close</p></dialog><div id="toast" role="status"></div>
-<div class="space-transition" aria-hidden="true"><div class="transition-orbit"><i></i><i></i><i></i><img class="comet-cat" src="assets/mochi-happy.png" alt=""><span class="sparkle sparkle-a">✧</span><span class="sparkle sparkle-b">✦</span><span class="sparkle sparkle-c">✧</span></div><span class="transition-caption">one small hop…</span></div><div class="theme-veil" id="theme-veil" aria-hidden="true"><div class="veil-fold"></div><div class="veil-shimmer"></div><span>✧</span><span>✦</span><span>✧</span></div><div class="cat-dock" id="cat-dock"><div class="cat-message" id="cat-message" role="status" hidden></div><button type="button" class="cat-companion" id="cat-companion" aria-label="Pet Mochi the pixel cat"><span class="kitty-sprite"><img class="kitty-normal" src="assets/mochi.png" alt=""><img class="kitty-happy" src="assets/mochi-happy.png" alt=""></span><span>pet me!</span></button><button type="button" class="cat-settings" id="cat-settings" aria-label="Toggle cursor sparkles" title="Toggle cursor sparkles" aria-pressed="true">✧</button></div><div class="cursor-fx" aria-hidden="true"></div></body></html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c1727">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <meta name="description" content="Wyn's digital space — software, hardware, and everything purple.">
+    <title>Bibliothèque | Wyn’s Digital Space</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+      try {
+        if (localStorage.getItem("wyn-theme") === "light") document.documentElement.dataset.theme = "light"
+      } catch {}
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="detail-body" data-page="projects.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas>
+    <header class="nav">
+      <div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a>
+        <nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html" class="active" aria-current="page">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+        <div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button><button class="command" id="cmd" title="Open quick navigation"><span>⌘</span> <kbd>K</kbd></button><button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+      </div>
+    </header>
+    <main id="main" class="page-main">
+      <section class="wrap detail-page">
+        <div class="breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span>Bibliothèque</span></div>
+        <div class="detail-grid">
+          <div class="detail-copy">
+            <div class="eyebrow">Web · First Laravel project</div>
+            <h1>Bibliothèque<em>.</em></h1>
+            <p class="detail-description">My first Laravel project: a mini application for borrowing books.</p>
+            <div class="tags"><span>Laravel</span><span>JavaScript</span></div>
+            <div class="hero-actions"><a class="primary" href="https://github.com/aVeryTinySoapy/Bibliotheque" target="_blank" rel="noopener">View GitHub repository</a><a class="secondary" href="projects.html">All projects</a></div>
+          </div>
+          <div class="detail-visual">
+            <div class="project-visual books" aria-hidden="true">
+              <div class="mini-label">LIBRARY / WEB</div>
+              <div class="bookcase">
+                <div class="book"><b>01</b><span>borrow.</span></div>
+                <div class="book"><b>02</b><span>read.</span></div>
+                <div class="book"><b>03</b><span>return.</span></div>
+              </div><span class="corner">✧</span>
+            </div>
+            <div class="visual-caption">Concept illustration · Bibliothèque</div>
+          </div>
+        </div>
+        <div class="detail-bottom">
+          <div class="focus-panel">
+            <h2>Project focus</h2>
+            <ul>
+              <li><span aria-hidden="true">✦</span>Book borrowing workflow</li>
+              <li><span aria-hidden="true">✦</span>An early exploration of Laravel web development</li>
+            </ul>
+          </div>
+          <div class="more-panel">
+            <h2>Explore another project</h2>
+            <div class="related"><a href="enviroflow.html"><span>EnviroFlow Detect</span><span aria-hidden="true">✧</span></a><a href="schoolelect.html"><span>SchoolElect</span><span aria-hidden="true">✧</span></a><a href="helpdesk.html"><span>IT Help Desk</span><span aria-hidden="true">✧</span></a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer"><span>© <span id="year">2026</span> Wyn · built with HTML, CSS & JS <span class="footer-heart">♡</span></span><a href="contact.html">Get in touch</a></footer>
+    <dialog id="command-dialog" class="dialog palette"><button class="close" data-close="command-dialog" aria-label="Close quick navigation">×</button>
+      <h3>Quick navigation</h3><input id="command-search" placeholder="Search destinations…" aria-label="Search destinations">
+      <div id="command-items"></div>
+      <p class="muted">Esc to close</p>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div class="space-transition" aria-hidden="true">
+      <div class="transition-orbit"><i></i><i></i><i></i><img class="comet-cat" src="assets/mochi-happy.png" alt=""><span class="sparkle sparkle-a">✧</span><span class="sparkle sparkle-b">✦</span><span class="sparkle sparkle-c">✧</span></div><span class="transition-caption">one small hop…</span>
+    </div>
+    <div class="theme-veil" id="theme-veil" aria-hidden="true">
+      <div class="veil-fold"></div>
+      <div class="veil-shimmer"></div><span>✧</span><span>✦</span><span>✧</span>
+    </div>
+    <div class="cat-dock" id="cat-dock">
+      <div class="cat-message" id="cat-message" role="status" hidden></div><button type="button" class="cat-companion" id="cat-companion" aria-label="Pet Mochi the pixel cat"><span class="kitty-sprite"><img class="kitty-normal" src="assets/mochi.png" alt=""><img class="kitty-happy" src="assets/mochi-happy.png" alt=""></span><span>pet me!</span></button><button type="button" class="cat-settings" id="cat-settings" aria-label="Toggle cursor sparkles" title="Toggle cursor sparkles" aria-pressed="true">✧</button>
+    </div>
+    <div class="cursor-fx" aria-hidden="true"></div>
+  </body>
+</html>

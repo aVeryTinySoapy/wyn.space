@@ -1,6 +1,71 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1c1727"><link rel="icon" href="assets/favicon.png" type="image/png"><meta name="description" content="Wyn's digital space — software, hardware, and everything purple."><title>Tech stack | Wyn’s Digital Space</title><link rel="stylesheet" href="style.css"><script>try{if(localStorage.getItem("wyn-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script><script src="script.js" defer></script></head>
-<body class="skills-page" data-page="skills.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas><header class="nav"><div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a><nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html" class="active" aria-current="page">Tech stack</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button><button class="command" id="cmd" title="Open quick navigation"><span>⌘</span> <kbd>K</kbd></button><button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div></div></header>
-<main id="main" class="page-main"><section class="wrap section" id="stack"><div class="section-head"><div><div class="eyebrow">~/toolbox</div><h1>My toolbox<span class="h1-heart">✧</span></h1></div><p>Software, hardware, and the cloud — the things I like to tinker with.</p></div><div class="stack-panel"><div class="stack-tabs" role="tablist" aria-label="Technology categories"><button role="tab" aria-selected="true" data-stack="software"><span>‹/›</span><div><strong>Software & Web</strong><small>Building applications</small></div></button><button role="tab" aria-selected="false" data-stack="hardware"><span>▦</span><div><strong>Hardware & IoT</strong><small>Connecting devices</small></div></button><button role="tab" aria-selected="false" data-stack="cloud"><span>☁</span><div><strong>Cloud & Systems</strong><small>Connecting the pieces</small></div></button></div><div class="stack-detail" id="stack-detail" role="tabpanel" tabindex="0"></div></div><div class="stack-next"><div><h2>Put into practice</h2><p>See how these technologies connect in my projects.</p></div><a class="secondary" href="projects.html">Explore projects ✦</a></div></section></main><footer class="wrap footer"><span>© <span id="year">2026</span> Wyn · built with HTML, CSS & JS <span class="footer-heart">♡</span></span><a href="contact.html">Get in touch</a></footer><dialog id="command-dialog" class="dialog palette"><button class="close" data-close="command-dialog" aria-label="Close quick navigation">×</button><h3>Quick navigation</h3><input id="command-search" placeholder="Search destinations…" aria-label="Search destinations"><div id="command-items"></div><p class="muted">Esc to close</p></dialog><div id="toast" role="status"></div>
-<div class="space-transition" aria-hidden="true"><div class="transition-orbit"><i></i><i></i><i></i><img class="comet-cat" src="assets/mochi-happy.png" alt=""><span class="sparkle sparkle-a">✧</span><span class="sparkle sparkle-b">✦</span><span class="sparkle sparkle-c">✧</span></div><span class="transition-caption">one small hop…</span></div><div class="theme-veil" id="theme-veil" aria-hidden="true"><div class="veil-fold"></div><div class="veil-shimmer"></div><span>✧</span><span>✦</span><span>✧</span></div><div class="cat-dock" id="cat-dock"><div class="cat-message" id="cat-message" role="status" hidden></div><button type="button" class="cat-companion" id="cat-companion" aria-label="Pet Mochi the pixel cat"><span class="kitty-sprite"><img class="kitty-normal" src="assets/mochi.png" alt=""><img class="kitty-happy" src="assets/mochi-happy.png" alt=""></span><span>pet me!</span></button><button type="button" class="cat-settings" id="cat-settings" aria-label="Toggle cursor sparkles" title="Toggle cursor sparkles" aria-pressed="true">✧</button></div><div class="cursor-fx" aria-hidden="true"></div></body></html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c1727">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <meta name="description" content="Wyn's digital space — software, hardware, and everything purple.">
+    <title>Tech stack | Wyn’s Digital Space</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+      try {
+        if (localStorage.getItem("wyn-theme") === "light") document.documentElement.dataset.theme = "light"
+      } catch {}
+    </script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="skills-page" data-page="skills.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas>
+    <header class="nav">
+      <div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a>
+        <nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html" class="active" aria-current="page">Tech stack</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+        <div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button><button class="command" id="cmd" title="Open quick navigation"><span>⌘</span> <kbd>K</kbd></button><button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+      </div>
+    </header>
+    <main id="main" class="page-main">
+      <section class="wrap section" id="stack">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">~/toolbox</div>
+            <h1>My toolbox<span class="h1-heart">✧</span></h1>
+          </div>
+          <p>Software, hardware, and the cloud — the things I like to tinker with.</p>
+        </div>
+        <div class="stack-panel">
+          <div class="stack-tabs" role="tablist" aria-label="Technology categories"><button role="tab" aria-selected="true" data-stack="software"><span>‹/›</span>
+              <div><strong>Software & Web</strong><small>Building applications</small></div>
+            </button><button role="tab" aria-selected="false" data-stack="hardware"><span>▦</span>
+              <div><strong>Hardware & IoT</strong><small>Connecting devices</small></div>
+            </button><button role="tab" aria-selected="false" data-stack="cloud"><span>☁</span>
+              <div><strong>Cloud & Systems</strong><small>Connecting the pieces</small></div>
+            </button></div>
+          <div class="stack-detail" id="stack-detail" role="tabpanel" tabindex="0"></div>
+        </div>
+        <div class="stack-next">
+          <div>
+            <h2>Put into practice</h2>
+            <p>See how these technologies connect in my projects.</p>
+          </div><a class="secondary" href="projects.html">Explore projects ✦</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer"><span>© <span id="year">2026</span> Wyn · built with HTML, CSS & JS <span class="footer-heart">♡</span></span><a href="contact.html">Get in touch</a></footer>
+    <dialog id="command-dialog" class="dialog palette"><button class="close" data-close="command-dialog" aria-label="Close quick navigation">×</button>
+      <h3>Quick navigation</h3><input id="command-search" placeholder="Search destinations…" aria-label="Search destinations">
+      <div id="command-items"></div>
+      <p class="muted">Esc to close</p>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div class="space-transition" aria-hidden="true">
+      <div class="transition-orbit"><i></i><i></i><i></i><img class="comet-cat" src="assets/mochi-happy.png" alt=""><span class="sparkle sparkle-a">✧</span><span class="sparkle sparkle-b">✦</span><span class="sparkle sparkle-c">✧</span></div><span class="transition-caption">one small hop…</span>
+    </div>
+    <div class="theme-veil" id="theme-veil" aria-hidden="true">
+      <div class="veil-fold"></div>
+      <div class="veil-shimmer"></div><span>✧</span><span>✦</span><span>✧</span>
+    </div>
+    <div class="cat-dock" id="cat-dock">
+      <div class="cat-message" id="cat-message" role="status" hidden></div><button type="button" class="cat-companion" id="cat-companion" aria-label="Pet Mochi the pixel cat"><span class="kitty-sprite"><img class="kitty-normal" src="assets/mochi.png" alt=""><img class="kitty-happy" src="assets/mochi-happy.png" alt=""></span><span>pet me!</span></button><button type="button" class="cat-settings" id="cat-settings" aria-label="Toggle cursor sparkles" title="Toggle cursor sparkles" aria-pressed="true">✧</button>
+    </div>
+    <div class="cursor-fx" aria-hidden="true"></div>
+  </body>
+</html>
