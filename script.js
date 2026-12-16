@@ -215,7 +215,7 @@ function openCommands() {
         $('#command-search').focus()
     }
 }
-$('#cmd').addEventListener('click', openCommands);
+$('#cmd')?.addEventListener('click', openCommands);
 $('#command-search').addEventListener('input', e => commandResults(e.target.value));
 $('#command-search').addEventListener('keydown', e => {
     if (e.key === 'Enter') $('#command-items button')?.click()
