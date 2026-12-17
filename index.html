@@ -7,18 +7,20 @@
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <meta name="description" content="Wyn's digital space — software, hardware, and everything purple.">
     <title>Home | Wyn’s Digital Space</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=10">
     <script>
       try {
         if (localStorage.getItem("wyn-theme") === "light") document.documentElement.dataset.theme = "light"
       } catch {}
     </script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=10" defer></script>
+    <script src="book-data.js?v=10" defer></script>
+    <script src="extras.js?v=10" defer></script>
   </head>
   <body class="home-page" data-page="index.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas>
     <header class="nav">
       <div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a>
-        <nav aria-label="Main navigation" id="menu"><a href="index.html" class="active" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+        <nav aria-label="Main navigation" id="menu"><a href="index.html" class="active" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="playground.html">Playground</a><a href="contact.html">Contact</a></nav>
         <div class="nav-actions">
           <button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button>
           <!-- <button class="command" id="cmd" title="Open quick navigation">
@@ -47,16 +49,16 @@
             <div class="workshop">
               <figure>
                 <div class="workshop-frame"><img class="room-night" src="assets/workshop.png" alt="An original purple pixel-art coding room with a desk, monitor, window, and lavender cat"><img class="room-day" src="assets/workshop-day.png" alt="">
-                  <div class="sun-window" aria-hidden="true"><img class="pixel-sun" src="assets/pixel-sun.png" alt=""></div><span class="window-star one">✦</span><span class="window-star two">✧</span><button type="button" class="scene-cat" id="scene-cat" aria-label="Pet the cat in the workshop"></button><img class="scene-happy" id="scene-happy" src="assets/mochi-happy.png" alt=""><span class="cat-heart" id="cat-heart" aria-hidden="true">♡</span>
+                  <div class="sun-window" aria-hidden="true"><img class="pixel-sun" src="assets/pixel-sun.png" alt=""></div><span class="window-star one">✦</span><span class="window-star two">✧</span><a class="room-spot room-computer" href="projects.html" aria-label="Open projects from the computer"></a><a class="room-spot room-books" href="playground.html?try=books" aria-label="Visit the book nook"></a><button type="button" class="room-spot room-window" id="room-weather" aria-label="Change the window weather"></button><button type="button" class="room-spot room-plant" id="room-plant" aria-label="Water the plant"></button><div class="room-rain" aria-hidden="true"></div><button type="button" class="scene-cat" id="scene-cat" aria-label="Pet the cat in the workshop"></button><img class="scene-happy" id="scene-happy" src="assets/mochi-happy.png" alt=""><span class="cat-heart" id="cat-heart" aria-hidden="true">♡</span>
                 </div>
-                <figcaption><span>my tiny corner of the internet</span><button id="pet-hero" type="button" class="pet-link">pet the cat ♡</button></figcaption>
+                <figcaption><span>Explore the room — tap an object <span aria-hidden="true">✧</span></span><span id="room-status" class="room-status" role="status"></span></figcaption>
               </figure>
             </div>
           </div>
         </div>
         <div class="home-directory">
           <div class="directory-title"><span>explore my space</span><span aria-hidden="true">✧</span></div>
-          <div class="directory-links"><a href="projects.html"><span class="directory-icon">▤</span><span><strong>Projects</strong><small>Things I've built</small></span><span aria-hidden="true">›</span></a><a href="skills.html"><span class="directory-icon">⌘</span><span><strong>Tech stack</strong><small>My tools &amp; technologies</small></span><span aria-hidden="true">›</span></a><a href="contact.html"><span class="directory-icon">✉</span><span><strong>Contact</strong><small>Say hello!</small></span><span aria-hidden="true">›</span></a></div>
+          <div class="directory-links"><a href="playground.html"><span class="directory-icon">♡</span><span><strong>Playground</strong><small>Small joys &amp; secrets</small></span><span aria-hidden="true">›</span></a><a href="projects.html"><span class="directory-icon">▤</span><span><strong>Projects</strong><small>Things I've built</small></span><span aria-hidden="true">›</span></a><a href="skills.html"><span class="directory-icon">⌘</span><span><strong>Tech stack</strong><small>My tools &amp; technologies</small></span><span aria-hidden="true">›</span></a><a href="contact.html"><span class="directory-icon">✉</span><span><strong>Contact</strong><small>Say hello!</small></span><span aria-hidden="true">›</span></a></div>
         </div>
       </div>
     </main>

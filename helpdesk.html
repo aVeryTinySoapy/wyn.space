@@ -7,18 +7,20 @@
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <meta name="description" content="Wyn's digital space — software, hardware, and everything purple.">
     <title>IT Help Desk | Wyn’s Digital Space</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=10">
     <script>
       try {
         if (localStorage.getItem("wyn-theme") === "light") document.documentElement.dataset.theme = "light"
       } catch {}
     </script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=10" defer></script>
+    <script src="book-data.js?v=10" defer></script>
+    <script src="extras.js?v=10" defer></script>
   </head>
   <body class="detail-body" data-page="projects.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas>
     <header class="nav">
       <div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a>
-        <nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html" class="active" aria-current="page">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+        <nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html" class="active" aria-current="page">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="playground.html">Playground</a><a href="contact.html">Contact</a></nav>
         <div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button>
           <!-- <button class="command" id="cmd" title="Open quick navigation"><span>⌘</span> <kbd>K</kbd></button> -->
           <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div>

@@ -4209,3 +4209,188 @@ nav a.active::after {
         min-height: 44px;
     }
 }
+/* Room exploration and separate playground. The illustration remains the original artwork. */
+.room-spot{position:absolute;z-index:6;background:transparent;border:1px dashed transparent;border-radius:3px;cursor:pointer;padding:0;display:block;touch-action:manipulation}
+.room-spot span{opacity:0;position:absolute;left:50%;bottom:0;transform:translate(-50%,35%);background:#282037;color:#f5e7ff;font:600 12px ui-monospace,monospace;border:1px solid #bca1d6;border-radius:4px;padding:5px 7px;white-space:nowrap;pointer-events:none;transition:opacity .15s}
+.room-spot:hover,.room-spot:focus-visible{border-color:#ffe8ff;background:#d5b6f522;outline:none}
+.room-spot:hover span,.room-spot:focus-visible span{opacity:1}
+.room-computer{left:10%;top:29%;width:35%;height:37%}
+.room-books{left:26%;top:0;width:19%;height:15%}
+.room-window{left:50%;top:9%;width:38%;height:34%}
+.room-plant{left:86%;top:41%;width:13%;height:28%}
+.room-plant.watered{background:#b8ecc46b;animation:water-glow .8s}
+@keyframes water-glow{50%{filter:brightness(1.4)}}
+.room-rain{position:absolute;left:51%;top:11%;width:37%;height:35%;overflow:hidden;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s;background:#6f88b222}
+[data-weather=rain] .room-rain{opacity:1}
+.room-rain i{position:absolute;left:var(--x);width:1px;height:20%;background:#d6e9ff;animation:pixel-rain .7s linear infinite;animation-delay:var(--delay)}
+@keyframes pixel-rain{from{transform:translateY(-130%) rotate(13deg)}to{transform:translateY(550%) rotate(13deg)}}
+.home-page .directory-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.about-invite,.github-panel,.mochi-care,.shelf{border:1px solid var(--border);border-radius:6px;background:var(--panel);padding:18px;margin-top:18px}
+.about-invite h2,.github-panel h2{font-size:1.35rem;margin:5px 0}
+.github-panel{align-self:start;min-width:0;margin:0}
+.github-panel p{color:var(--muted);line-height:1.6}
+.repo-row{display:grid;gap:5px;padding:12px 4px;border-bottom:1px dashed var(--border);overflow-wrap:anywhere}
+.repo-row strong{color:var(--purple)}.repo-row small,.shelf small{color:var(--muted);font-size:13px}
+.github-panel .text-link{display:inline-block;margin-top:15px}
+.playground-page .tiny-playground{display:block!important}
+.mochi-care{display:flex;align-items:center;gap:13px;padding:12px}
+.mochi-care>img{width:54px;image-rendering:pixelated}
+.mochi-care p{margin:5px 0!important;font-size:13px}
+.care-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.care-actions button{padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:var(--panel2);color:var(--purple);min-height:40px}
+.care-actions button:hover{border-color:var(--purple)}
+.shelf{padding:12px}
+.wrap,.nav-inner{max-width:1800px;padding-inline:clamp(20px,3vw,56px)}
+@media(min-width:681px) and (max-width:920px){nav{gap:12px}.nav-inner{gap:12px}nav a{font-size:12px}}
+@media(max-width:900px){.home-page .directory-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.home-page .directory-links{grid-template-columns:1fr}.playground-page .terminal-output{height:280px}.room-spot span{display:none}.room-books{min-height:44px}.room-plant{min-width:44px}.wrap,.nav-inner{padding-inline:16px}.mochi-care{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.room-rain i,.room-plant.watered{animation:none}.room-rain,.room-spot span{transition:none}}
+/* Keep footer links clear of the floating companion. */
+.footer{padding-right:max(clamp(20px,3vw,56px),124px)}
+@media(hover:none),(pointer:coarse){.room-spot{border-color:#ffe8ff65;background:#d5b6f50b}}
+@media(max-width:680px){.footer{padding-right:110px}}
+
+/* Visible room affordances and genuinely interactive activities. */
+.room-spot{border-color:#e9c6ff70;background:#e8ccff10}
+.room-spot span{opacity:1;bottom:50%;transform:translate(-50%,50%);font-size:11px;padding:3px 5px;background:#251e32e6;box-shadow:0 2px 5px #0004}
+.room-spot:hover span,.room-spot:focus-visible span{background:#f0d9ff;color:#291c37}
+.cat-hotspot-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:600 11px ui-monospace,monospace;background:#251e32e6;color:#f5e7ff;padding:3px 5px;white-space:nowrap;border:1px solid #bca1d6;border-radius:4px}
+.room-controls{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.room-controls a,.room-controls button{flex:1 0 auto;text-align:center;background:var(--panel2);color:var(--purple);border:1px solid var(--border);border-radius:4px;font-size:12px;padding:6px 8px;min-height:34px}
+.room-controls a:hover,.room-controls button:hover{border-color:var(--purple)}
+.room-status{color:var(--muted);font:12px ui-monospace,monospace;margin:8px 0 0;min-height:1.4em}
+.playground-main{width:100%;max-width:1500px}
+.playground-main .section-head{margin-bottom:20px}
+.play-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.play-nav button{display:flex;align-items:center;justify-content:center;gap:9px;flex:1 1 145px;min-height:48px;padding:9px 14px;background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--muted);font-weight:700}
+.play-nav button[aria-pressed=true]{border-color:var(--purple);background:var(--panel2);color:var(--purple);box-shadow:inset 0 -2px var(--purple)}
+.play-nav img{width:25px;height:25px;object-fit:contain;image-rendering:pixelated}.play-nav span{color:var(--purple);font:22px ui-monospace,monospace}
+.play-panel{padding:clamp(18px,3vw,34px);background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:4px 4px 0 color-mix(in srgb,var(--border) 45%,transparent);min-width:0}
+.play-panel[hidden]{display:none!important}
+.play-intro{text-align:center;max-width:650px;margin:0 auto 20px}
+.play-intro img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.play-intro h2,.cat-info h2,.hunt-info h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:4px 0}
+.play-intro p,.cat-info p,.hunt-info p{color:var(--muted);margin:7px 0}
+.fortune-deck{display:flex;justify-content:center;gap:18px;perspective:1000px}
+.fortune-card{position:relative;width:clamp(90px,17vw,150px);aspect-ratio:2/3;background:#2d2440;color:#f4dcff;border:3px double #b99bd3;border-radius:9px;display:grid;place-content:center;gap:7px;text-align:center;box-shadow:5px 5px 0 #191322;transition:transform .3s,opacity .3s}
+.fortune-card::before{content:'';position:absolute;inset:8px;border:1px dashed #b99bd3;border-radius:5px;pointer-events:none}.card-emblem{font-size:clamp(2.4rem,5vw,4rem);line-height:1.2}.card-corner{position:absolute;top:10px;left:12px}
+.fortune-card:not(:disabled):hover,.fortune-card:not(:disabled):focus-visible{transform:translateY(-9px) rotate(-2deg);box-shadow:0 0 20px #c4a0ff55}
+.fortune-card.revealed{background:#513d6d;transform:translateY(-8px);box-shadow:0 0 24px #c4a0ff55;animation:card-turn .45s ease}.fortune-card.faded{opacity:.38}
+@keyframes card-turn{0%{transform:rotateY(90deg)}100%{transform:rotateY(0) translateY(-8px)}}
+.fortune-result{max-width:700px;margin:18px auto 0;padding:15px 20px;background:var(--panel2);border:1px solid var(--purple);border-radius:6px;text-align:center;animation:reveal-result .35s ease}
+.fortune-result h3{color:var(--purple);margin:0;font-size:1.5rem}.fortune-result p{margin:4px 0}
+@keyframes reveal-result{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.play-bottom{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.play-bottom small{color:var(--muted)}
+.book-moods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:15px}.book-moods button,.cat-buttons button{border:1px solid var(--border);background:var(--panel2);border-radius:5px;color:var(--purple);padding:10px 16px;min-height:44px}
+.book-result{display:flex;align-items:center;gap:20px;max-width:700px;margin:auto;background:var(--panel2);border:1px solid var(--border);padding:20px;border-radius:6px;min-height:140px}
+.book-result h3{font-size:1.4rem;margin:0}.book-result p{color:var(--muted);margin:6px 0}
+.book-spine{width:90px;min-height:115px;display:grid;place-items:center;background:#36264d;border:3px double #b89cdb;border-radius:4px;flex:none;box-shadow:4px 4px 0 #170e24}.book-spine img{width:65px;image-rendering:pixelated}
+.saved-books{max-width:700px;margin:20px auto 0;border-top:1px dashed var(--border);padding-top:10px}.saved-books h3{margin:0}.saved-books ul{list-style:none;padding:0}.saved-books li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding:8px 0}.saved-books li button{background:transparent;color:var(--purple);text-decoration:underline;min-height:40px}
+.cat-panel:not([hidden]),.hunt-panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.cat-habitat{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:300px;overflow:hidden;border:1px solid var(--border);border-radius:6px;background:radial-gradient(ellipse at center,#5d4779,#282036 68%);color:#fff}
+.cat-bubble{z-index:1;background:#20172d;border:1px solid #d3b3f2;border-radius:7px;padding:8px 14px;font:14px ui-monospace,monospace}
+.cat-stage-stars{color:#f0d1ff;letter-spacing:15px;margin:10px 0;opacity:.75}
+.big-cat{position:relative;z-index:1;background:none;border:0;display:block;padding:10px}.big-cat img{width:125px;height:125px;object-fit:contain;image-rendering:pixelated}
+.cat-stage-floor{width:65%;height:35px;background:#21192e;border-radius:50%;position:absolute;bottom:35px;opacity:.65}
+.big-cat.bounce{animation:cat-jump .65s cubic-bezier(.2,.6,.4,1)}.big-cat.sleeping{transform:rotate(-10deg) scale(.9);opacity:.8}
+@keyframes cat-jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-33px) rotate(-7deg)}}
+.cat-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.star-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;width:100%;margin:auto;background:#231a33;padding:12px;border:1px solid #8c71ae;border-radius:8px}
+.star-tile{aspect-ratio:1;background:#312644;border:1px solid #624e7f;border-radius:4px;font:2.5rem ui-monospace,monospace;color:#947aad;min-width:0}
+.star-tile.glowing{color:#fff4b6;background:#5c467a;text-shadow:0 0 12px #ffe4ae;box-shadow:inset 0 0 16px #f1cf9450;animation:star-glow 1s infinite alternate}
+@keyframes star-glow{to{box-shadow:inset 0 0 26px #f1cf9477}}
+.game-score{font:1.2rem ui-monospace,monospace;color:var(--purple)!important}
+.play-panel.terminal-wrap{max-width:960px;margin:auto}.play-panel .terminal-output{height:310px}
+@media(max-width:680px){.room-spot span,.cat-hotspot-label{font-size:9px;padding:2px;display:block}.room-controls a,.room-controls button{font-size:11px}.play-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.play-nav button{font-size:13px;min-height:44px;padding:6px;gap:5px}.play-nav button:last-child{grid-column:1/-1}.fortune-deck{gap:10px}.fortune-card{width:29%}.play-panel{padding:15px}.cat-panel:not([hidden]),.hunt-panel:not([hidden]){grid-template-columns:1fr;gap:15px}.book-result{padding:12px;gap:12px}.book-spine{width:60px;min-height:90px}.book-spine img{width:46px}.cat-habitat{min-height:250px}.room-status{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.fortune-card,.fortune-result,.big-cat,.star-tile{animation:none!important;transition:none!important}}
+@media(min-width:900px){
+ .fortune-panel:has(.fortune-deck.picked){display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+ .fortune-panel:has(.fortune-deck.picked) .play-intro,.fortune-panel:has(.fortune-deck.picked) .play-bottom{grid-column:1/-1;margin:0 auto}
+ .fortune-panel:has(.fortune-deck.picked) .fortune-result{margin:0;max-width:none}
+ .fortune-panel:has(.fortune-deck.picked) .fortune-card{width:clamp(85px,11vw,135px)}
+}
+
+/* Actual pixel animation frames, not just one happy face with a CSS transform. */
+.big-cat img {width:clamp(144px,19vw,196px);height:clamp(126px,16.625vw,172px);object-fit:contain;image-rendering:pixelated}
+.big-cat[data-pose=nap]{transform:none;opacity:1}
+.big-cat[data-pose=nap] img{animation:none}
+.big-cat[data-pose=play]{animation:cat-play-bounce .75s ease-in-out 4}
+@keyframes cat-play-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.cat-companion[data-pose=nap] .kitty-sprite{transform:none!important;animation:none!important}
+.cat-buttons button[aria-pressed=true]{background:var(--purple);color:var(--ink);border-color:var(--purple)}
+@media(prefers-reduced-motion:reduce){.big-cat[data-pose=play]{animation:none!important}}
+
+/* Cozy zodiac booth, an extensive book nook, and a more challenging arcade. */
+.zodiac-panel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.zodiac-booth{min-width:0;padding:12px 16px;text-align:center}
+.crystal-halo{display:flex;align-items:center;justify-content:center;gap:13px;width:160px;height:120px;margin:0 auto 8px;background:radial-gradient(ellipse,#b59ce94a,transparent 69%)}
+.crystal-halo img{width:106px;image-rendering:pixelated}.crystal-halo span{color:var(--purple);font-size:20px;animation:crystal-twinkle 2s ease-in-out infinite alternate}
+@keyframes crystal-twinkle{to{opacity:.35;transform:translateY(-4px)}}
+.zodiac-booth h2{font-size:clamp(1.5rem,2.5vw,2rem);margin:6px 0}.zodiac-booth p{color:var(--muted);margin:8px auto;max-width:440px}
+#zodiac-form{margin:19px auto 8px;text-align:left;max-width:440px}#zodiac-form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.zodiac-input{display:flex;gap:8px;flex-wrap:wrap}.zodiac-input input{flex:1;min-width:145px;min-height:44px;border:1px solid var(--border);border-radius:5px;background:var(--panel2);color:var(--text);padding:8px 10px}
+.zodiac-booth .zodiac-private{font-size:12px;line-height:1.5;text-align:left}
+.zodiac-signs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 0}
+.zodiac-sign{min-height:39px;border:1px solid var(--border);border-radius:5px;background:var(--panel2);color:var(--purple);font-size:13px;padding:6px 4px}
+.zodiac-sign[aria-pressed=true]{border-color:var(--purple);background:var(--purple);color:var(--ink)}
+.zodiac-reading{min-width:0;border:1px dashed var(--purple);border-radius:8px;background:radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--purple) 12%,var(--panel2)),var(--panel2));padding:clamp(20px,3vw,34px);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.zodiac-empty span,.zodiac-symbol{font-size:64px;line-height:1.2;color:var(--purple);font-family:Georgia,serif}.zodiac-reading h3{font-size:clamp(1.4rem,2.7vw,2.1rem);line-height:1.2;margin:12px 0}.zodiac-reading p{line-height:1.65;color:var(--muted);margin:8px 0}
+.zodiac-lucky{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.zodiac-lucky>div{border:1px solid var(--border);border-radius:5px;background:var(--panel);padding:9px 6px;display:grid;gap:4px}.zodiac-lucky small{font-size:12px;color:var(--muted)}.zodiac-lucky strong{font-size:14px;color:var(--purple)}
+.zodiac-quest{border-top:1px dashed var(--border);padding:12px 0}.zodiac-quest strong{color:var(--purple)}.zodiac-reading>small{font-size:12px}.reading-reveal{animation:reveal-result .5s ease}
+.book-moods button[aria-pressed=true]{border-color:var(--purple);background:var(--purple);color:var(--ink)}
+.book-spine{align-content:center;gap:8px;text-align:center;color:#f8e8ff;padding:8px}.book-spine .book-mark{font-size:2rem}.book-spine small{font-size:10px;line-height:1.3;overflow-wrap:anywhere}.book-spine[data-genre=romantasy]{background:#6a345e}.book-spine[data-genre=romance]{background:#954c69}.book-spine[data-genre=cozy]{background:#416052}.book-spine[data-genre=mystery]{background:#2a3651}.book-spine[data-genre=self-help]{background:#6b5740}
+.book-browser{max-width:700px;margin:18px auto 0;border:1px solid var(--border);border-radius:5px;padding:10px 14px;background:var(--panel2)}.book-browser summary{cursor:pointer;font-weight:700;color:var(--purple)}.book-browser label{display:block;font-size:13px;margin-top:14px}.book-browser input{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:8px;margin:5px 0 9px}
+#book-catalog{display:grid;max-height:320px;overflow-y:auto;gap:4px}.catalog-row{text-align:left;background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:8px 10px;display:grid;color:var(--text)}.catalog-row small{color:var(--muted);font-size:12px}.catalog-row:hover{border-color:var(--purple)}
+.hunt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0}.hunt-stats>div{padding:9px 6px;text-align:center;border:1px solid var(--border);background:var(--panel2);border-radius:5px}.hunt-stats small{font-size:12px;color:var(--muted);display:block}.hunt-stats strong{font:700 clamp(1rem,2vw,1.45rem) ui-monospace,monospace;color:var(--purple)}
+.hunt-legend{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:13px}.hunt-legend .gold{color:#dca14e}.hunt-actions{display:flex;gap:8px;flex-wrap:wrap}.star-tile{position:relative}.star-tile:after{content:attr(data-key);font:12px ui-monospace,monospace;position:absolute;bottom:5px;right:6px;color:#b39cc8}.star-tile.trap{background:#130e20;color:#9371bb;border-color:#6546a1;box-shadow:inset 0 0 12px #9261d766}.star-tile.golden{background:#624b2d;color:#fff1ae;border-color:#f8ca71;text-shadow:0 0 12px #f6ce73}.hunt-meter{max-width:360px;margin:12px auto 0;height:8px;border-radius:5px;background:var(--panel2);overflow:hidden;border:1px solid var(--border)}.hunt-meter i{display:block;height:100%;background:var(--purple);width:100%;transition:width .1s linear}
+.hobby-notebook{margin:18px 0;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:16px}.hobby-notebook h2{margin:3px 0 12px;font-size:1.35rem}.hobby-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.hobby-item{display:flex;gap:9px;align-items:center;padding:9px 7px;border:1px dashed var(--border);border-radius:5px;min-width:0}.hobby-item strong,.hobby-item small{display:block}.hobby-item small{color:var(--muted);font-size:12px;line-height:1.35}.hobby-art{flex:none;display:grid;place-items:center;width:33px;height:33px;color:var(--purple);font-size:27px;background:var(--panel2);border-radius:4px}.hobby-art img{width:25px;image-rendering:pixelated}.bead-art{font-family:monospace;color:#b493d7}.purple-art{background:#6b4797;color:#f3e0ff}.current-obsession{display:flex;gap:13px;align-items:center;background:var(--panel2);padding:12px;margin-top:10px;border-radius:5px}.current-obsession small,.current-obsession strong,.current-obsession span{display:block}.current-obsession small{color:var(--purple);font-size:12px}.current-obsession span:not(.nail-art){font-size:13px;color:var(--muted)}.nail-art{display:flex!important;gap:3px;align-items:end;flex:none;padding:5px}.nail-art i{display:block;width:10px;height:24px;border-radius:6px 6px 5px 5px;background:#ead7e8;border:1px solid #b99fd0;box-shadow:inset 2px 0 #fdf1fa}.nail-art i:nth-child(2){height:30px;background:#d5bce9}.nail-art i:nth-child(3){height:27px}.nail-art i:nth-child(4){height:20px;background:#d5bce9}
+@media(max-width:680px){.zodiac-panel:not([hidden]){grid-template-columns:1fr;gap:12px}.zodiac-booth{padding:0}.zodiac-signs{grid-template-columns:repeat(3,1fr)}.zodiac-reading{padding:17px 10px}.zodiac-lucky{gap:4px}.zodiac-lucky strong{font-size:12px}.hobby-grid{grid-template-columns:1fr}.hunt-stats strong{font-size:1rem}.book-browser{padding:10px}}
+@media(prefers-reduced-motion:reduce){.reading-reveal,.crystal-halo span{animation:none}.hunt-meter i{transition:none}}
+@media(min-width:900px){
+ .zodiac-panel{padding:20px 24px}
+ .zodiac-booth{padding:0 12px}
+ .crystal-halo{height:90px;margin-bottom:3px}
+ .crystal-halo img{width:91px}
+ .zodiac-booth h2{margin:3px 0;font-size:1.65rem}
+ .zodiac-booth p{margin-block:5px;font-size:14px}
+ #zodiac-form{margin:12px auto 5px}
+ .zodiac-signs{margin-top:9px;gap:4px}
+ .zodiac-sign{min-height:35px}
+ .zodiac-reading{padding:20px}
+ .zodiac-lucky{margin:9px 0}
+}
+
+/* Let the original pixel artwork speak for itself. */
+.workshop-frame .room-spot{background:transparent;border:1px solid transparent;box-shadow:none;outline:none}
+.workshop-frame .room-spot:hover{background:#f2d9ff14;border-color:transparent;box-shadow:inset 0 0 18px #f1dcff33}
+.workshop-frame .room-spot:focus-visible,.workshop-frame .scene-cat:focus-visible{outline:2px solid #ffe9ff;outline-offset:-2px;border-radius:4px}
+.workshop-frame .room-plant.watered{background:#b8ecc44b}
+.workshop-frame .scene-cat:hover{background:#ebcaff18;box-shadow:inset 0 0 15px #e8caff44}
+.workshop figcaption{gap:8px;align-items:center;flex-wrap:wrap}
+.workshop figcaption .room-status{margin:0;min-height:0;font-size:12px;text-align:right}
+.workshop figcaption .room-status:empty{display:none}
+.zodiac-booth{align-self:center;padding-block:18px}
+.zodiac-reading .zodiac-symbol{font-size:46px}
+.zodiac-personal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px;text-align:left}
+.zodiac-personal>div{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:9px 10px}
+.zodiac-personal strong{font-size:13px;color:var(--purple)}.zodiac-personal p{font-size:13px;line-height:1.5;margin:5px 0 0}
+.zodiac-redraw{align-self:center;margin:2px 0 10px}
+@media(min-width:900px){
+ .zodiac-panel:not([hidden]){grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);max-width:1260px;margin-inline:auto}
+ .zodiac-reading{padding:17px 22px}.zodiac-reading h3{font-size:1.45rem;margin:6px 0}.zodiac-reading .zodiac-message{font-size:14px;line-height:1.55;margin:5px 0}
+ .zodiac-reading .zodiac-quest{padding:8px 0}.zodiac-reading .zodiac-quest p{font-size:14px;margin:3px 0}.zodiac-reading .zodiac-lucky{margin:8px 0}.zodiac-reading .zodiac-lucky>div{padding-block:5px}
+}
+@media(hover:none),(pointer:coarse){.workshop-frame .room-spot:hover,.workshop-frame .scene-cat:hover{background:transparent;box-shadow:none}.workshop figcaption .room-status{text-align:left}}
+@media(max-width:450px){.zodiac-personal{grid-template-columns:1fr}}
+
+/* Keep Mochi's conversation immediately above the mascot, with stars behind it. */
+.cat-habitat{justify-content:center;min-height:326px;padding:30px 10px 22px;gap:8px}
+.cat-stage-stars{position:absolute;top:13px;left:0;right:0;margin:0;text-align:center;pointer-events:none;opacity:.55}
+.cat-habitat .cat-bubble{position:relative;z-index:3;max-width:95%;text-align:center;line-height:1.4;margin:0;padding:9px 13px}
+.cat-habitat .cat-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#20172d;border-right:1px solid #d3b3f2;border-bottom:1px solid #d3b3f2;transform:translateX(-50%) rotate(45deg)}
+.cat-habitat .big-cat{padding:0;line-height:0;margin:0}
+.cat-habitat .cat-stage-floor{bottom:48px}
+.crystal-halo img{width:112px;height:112px;object-fit:contain;image-rendering:pixelated}
+.crystal-halo{width:186px;height:122px;gap:7px}
+@media(min-width:900px){.crystal-halo{height:112px}.crystal-halo img{width:108px;height:108px}}
+@media(max-width:680px){.cat-habitat{min-height:265px;padding:26px 8px 18px;gap:6px}.cat-stage-stars{top:8px}.cat-habitat .cat-stage-floor{bottom:35px}.cat-habitat .cat-bubble{font-size:13px}.crystal-halo{height:112px}}

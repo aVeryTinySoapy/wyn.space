@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1c1727">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+    <meta name="description" content="Wyn's digital space — software, hardware, and everything purple.">
+    <title>Playground | Wyn’s Digital Space</title>
+    <link rel="stylesheet" href="style.css?v=10">
+    <script>
+      try {
+        if (localStorage.getItem("wyn-theme") === "light") document.documentElement.dataset.theme = "light"
+      } catch {}
+    </script>
+    <script src="script.js?v=10" defer></script>
+    <script src="book-data.js?v=10" defer></script>
+    <script src="extras.js?v=10" defer></script>
+    <script src="play.js?v=10" defer></script>
+  </head>
+  <body class="about-page playground-page" data-page="playground.html"><a class="skip" href="#main">Skip to content</a><canvas id="stars" aria-hidden="true"></canvas>
+    <header class="nav">
+      <div class="nav-inner"><a class="brand" href="index.html"><img class="brand-cat" src="assets/mochi.png" alt=""><span>wyn<small>.space</small></span></a>
+        <nav aria-label="Main navigation" id="menu"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="skills.html">Tech stack</a><a href="about.html">About</a><a href="playground.html" class="active" aria-current="page">Playground</a><a href="contact.html">Contact</a></nav>
+        <div class="nav-actions"><button class="icon-btn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">☾</button>
+            <!-- <button class="command" id="cmd" title="Open quick navigation"><span>⌘</span> <kbd>K</kbd></button> -->
+            <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+      </div>
+    </header>
+    <main id="main" class="page-main">
+      <section class="wrap section playground-main">
+        <div class="section-head"><div><div class="eyebrow">~/playground</div><h1>Mochi's little world<span class="h1-heart">✧</span></h1></div><p>Choose a little escape. Everything here is made to be played with.</p></div>
+        <div class="play-nav" aria-label="Playground activities">
+          <button data-play="fortune" aria-pressed="true"><img src="assets/crystal-mochi.png?v=10" alt=""> Crystal cat</button>
+          <button data-play="books" aria-pressed="false"><img src="assets/bookstack.png" alt=""> Book nook</button>
+          <button data-play="cat" aria-pressed="false"><img src="assets/mochi.png" alt=""> Mochi</button>
+          <button data-play="game" aria-pressed="false"><span>✦</span> Star hunt</button>
+          <button data-play="terminal" aria-pressed="false"><span>›_</span> Terminal</button>
+        </div>
+        <div class="play-panel zodiac-panel" id="play-fortune">
+          <div class="zodiac-booth">
+            <div class="crystal-halo" aria-hidden="true"><span>✦</span><img src="assets/crystal-mochi.png?v=10" alt=""><span>☾</span></div>
+            <!-- <div class="eyebrow">Mochi’s cosmic readings</div> -->
+            <h2>What do the stars say about you?</h2><p>Your birthday unlocks a little zodiac magic, a lucky charm, and a kind message from the universe.</p>
+            <form id="zodiac-form"><label for="zodiac-birthday">Your birthday</label><div class="zodiac-input"><input type="date" id="zodiac-birthday" autocomplete="off" required><button class="primary" type="submit">Read my stars ✧</button></div></form>
+            <p class="zodiac-private">Just for fun and reflection. Your birthday is not saved or sent anywhere.</p>
+          </div>
+          <div class="zodiac-reading" id="fortune-result" aria-live="polite"><div class="zodiac-empty"><span>☾</span><h3>Your cosmic card awaits</h3><p>Enter your birthday to discover your sign and reveal a personal reading.</p></div></div>
+        </div>
+        <div class="play-panel book-panel" id="play-books" hidden>
+          <div class="play-intro"><img src="assets/bookstack.png" alt=""><h2>Wyn’s little book nook</h2><p>Something for every reading mood — from fae bargains to cozy self-care.</p></div>
+          <div class="book-moods"><button data-book="">✧ Surprise me</button><button data-book="romantasy">♡ Romantasy</button><button data-book="fantasy">✦ Fantasy</button><button data-book="romance">♥ Romance</button><button data-book="mystery">☾ Mystery</button><button data-book="cozy">☕ Cozy</button><button data-book="sci-fi">✧ Sci-fi</button><button data-book="literary">▤ Fiction</button><button data-book="self-help">✿ Self-growth</button></div>
+          <div id="book-result" class="book-result" aria-live="polite"><div class="book-spine"><img src="assets/bookstack.png" alt=""></div><div><h3>Waiting for a book...</h3><p>Pick a mood above.</p></div></div>
+          <div class="play-bottom"><button class="secondary" id="next-book">Another recommendation ✧</button><button class="secondary" id="save-book" disabled>♡ Save to reading list</button><small id="book-count"></small></div>
+          <details class="book-browser"><summary>Browse the whole bookshelf</summary><label for="book-search">Search title or author</label><input type="search" id="book-search" placeholder="e.g. Sarah J. Maas"><div id="book-catalog"></div></details>
+          <div class="saved-books"><h3>Your reading list</h3><ul id="saved-books"></ul><small>Saved on this browser.</small></div>
+        </div>
+        <div class="play-panel cat-panel" id="play-cat" hidden>
+          <div class="cat-habitat"><span class="cat-bubble" id="cat-reaction" aria-live="polite">mrrp! hello, friend ♡</span><div class="cat-stage-stars" aria-hidden="true">✦　　✧　　✦</div><button class="big-cat" id="big-cat" aria-label="Pet Mochi"><img id="big-cat-img" src="assets/mochi.png" alt="Mochi the lavender pixel cat"></button><div class="cat-stage-floor"></div></div>
+          <div class="cat-info"><div class="eyebrow">Resident cat</div><h2>Mochi</h2><p id="mochi-mood" role="status">Mochi is waiting for you.</p><div class="cat-buttons"><button id="cat-pet">♡ Pet</button><button id="cat-treat">✦ Give treat</button><button id="cat-nap" aria-pressed="false">☾ Nap</button><button id="cat-play">✧ Play</button></div><p class="muted">Tap Mochi or choose an activity. A nap lasts until you wake Mochi. Your pets, treats and playtimes stay saved on this browser.</p></div>
+        </div>
+        <div class="play-panel hunt-panel" id="play-game" hidden>
+          <div class="hunt-info"><div class="eyebrow">Mochi’s midnight arcade</div><h2>Starfall rush</h2><p>Catch stars before they move, chain combos and dodge rogue black holes. Can you beat your best in 30 seconds?</p>
+          <div class="hunt-stats"><div><small>Score</small><strong id="hunt-score">0</strong></div><div><small>Time</small><strong id="hunt-time">30s</strong></div><div><small>Lives</small><strong id="hunt-lives">♡♡♡</strong></div><div><small>Combo</small><strong id="hunt-combo">×1</strong></div></div>
+          <div class="hunt-legend"><span>✦ Star +1</span><span class="gold">★ Golden +3</span><span>● Black hole −1 life</span></div><p id="hunt-status" role="status">Ready when you are!</p><div class="hunt-actions"><button id="hunt-start" class="primary">Start game</button><button id="hunt-pause" class="secondary" disabled>Pause</button></div><p>Personal best: <strong id="hunt-best">0</strong></p><small>Tap a tile or press keys 1–9. You can pause anytime.</small></div>
+          <div><div class="star-grid" id="star-grid" aria-label="Star hunt game board"></div><div class="hunt-meter" aria-hidden="true"><i id="hunt-meter"></i></div></div>
+        </div>
+        <div class="terminal-wrap play-panel" id="play-terminal" hidden>
+          <div class="terminal">
+            <div class="terminal-bar">
+              <div><i></i><i></i><i></i></div><span>smolSiopao — terminal</span><button id="clear-terminal" aria-label="Clear terminal">⌫</button>
+            </div>
+            <div class="terminal-output" id="terminal-output" aria-live="polite">
+              <p class="muted">Welcome to wyn's little terminal ♡</p>
+              <p>Not just code. Ask the crystal cat for a fortune, find a book, or explore the odd things hidden here.</p>
+              <p>Type <b>help</b> or choose a command below.</p>
+            </div>
+            <div class="shortcuts" aria-label="Terminal shortcuts"><button data-command="help">help</button><button data-command="fortune">fortune</button><button data-command="books">books</button><button data-command="cat">cat</button><button data-command="roll">roll</button><button data-command="joke">joke</button><button data-command="stargaze">stargaze</button><button data-command="tea">tea</button></div>
+            <form id="terminal-form"><label for="terminal-input">wyn@space:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" placeholder="type a command…" aria-label="Terminal command"><button type="submit" aria-label="Run command">↵</button></form>
+          </div>
+          <div class="terminal-footnote"><span>↑ / ↓ command history</span><span>try <code>secret</code> if you dare ✧</span></div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer"><span>© <span id="year">2026</span> Wyn · built with HTML, CSS & JS <span class="footer-heart">♡</span></span><a href="contact.html">Get in touch</a></footer>
+    <dialog id="command-dialog" class="dialog palette"><button class="close" data-close="command-dialog" aria-label="Close quick navigation">×</button>
+      <h3>Quick navigation</h3><input id="command-search" placeholder="Search destinations…" aria-label="Search destinations">
+      <div id="command-items"></div>
+      <p class="muted">Esc to close</p>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <div class="space-transition" aria-hidden="true">
+      <div class="transition-orbit"><i></i><i></i><i></i><img class="comet-cat" src="assets/mochi-happy.png" alt=""><span class="sparkle sparkle-a">✧</span><span class="sparkle sparkle-b">✦</span><span class="sparkle sparkle-c">✧</span></div><span class="transition-caption">one small hop…</span>
+    </div>
+    <div class="theme-veil" id="theme-veil" aria-hidden="true">
+      <div class="veil-fold"></div>
+      <div class="veil-shimmer"></div><span>✧</span><span>✦</span><span>✧</span>
+    </div>
+    <div class="cat-dock" id="cat-dock">
+      <div class="cat-message" id="cat-message" role="status" hidden></div><button type="button" class="cat-companion" id="cat-companion" aria-label="Pet Mochi the pixel cat"><span class="kitty-sprite"><img class="kitty-normal" src="assets/mochi.png" alt=""><img class="kitty-happy" src="assets/mochi-happy.png" alt=""></span><span>pet me!</span></button><button type="button" class="cat-settings" id="cat-settings" aria-label="Toggle cursor sparkles" title="Toggle cursor sparkles" aria-pressed="true">✧</button>
+    </div>
+    <div class="cursor-fx" aria-hidden="true"></div>
+  </body>
+</html>

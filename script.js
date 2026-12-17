@@ -182,6 +182,7 @@ const commands = [
     ['Tech stack', 'skills.html'],
     ['About me', 'about.html'],
     ['Contact', 'contact.html'],
+    ['Playground', 'playground.html'],
     ['EnviroFlow Detect', 'enviroflow.html'],
     ['SchoolElect', 'schoolelect.html'],
     ['IT Help Desk', 'helpdesk.html'],
@@ -370,8 +371,8 @@ function recommendBook(genre) {
         'cozy fantasy': 'cozy'
     };
     genre = aliases[genre] || genre;
-    if (genre && !['cozy', 'fantasy', 'sci-fi'].includes(genre)) {
-        terminalText('Choose a mood: books cozy, books fantasy, or books sci-fi.', 'muted');
+    if (genre && !bookShelf.some(b=>b.genre===genre)) {
+        terminalText('Choose a mood: books cozy, fantasy, romantasy, romance, mystery, sci-fi, literary, or self-help.', 'muted');
         return
     }
     let pool = bookShelf.filter(b => !genre || b.genre === genre);
@@ -392,7 +393,7 @@ function runCommand(raw) {
     let result;
     switch (cmd) {
         case 'help':
-            result = 'EXPLORE: whoami · skills · projects · contact · open [page]\nFUN: fortune · books [cozy|fantasy|sci-fi] · cat · roll · 8ball [question] · joke · tea · secret\nSYSTEM: ls · theme · clear';
+            result = 'EXPLORE: whoami · skills · projects · contact · open [page]\nFUN: fortune · books [genre] · cat · roll · 8ball [question] · joke · tea · treat · nap · play · stargaze · secret\nSYSTEM: ls · theme · clear';
             break;
         case 'whoami':
             result = 'Wyn / smolSiopao / aVeryTinySoapy\nIT graduate • software, hardware & cloud • purple enthusiast';
@@ -429,6 +430,18 @@ function runCommand(raw) {
         case 'joke':
             result = choose(jokes);
             break;
+        case 'treat':
+            result = careMochi('treat');
+            break;
+        case 'nap':
+            result = careMochi('nap');
+            break;
+        case 'play':
+            result = careMochi('play');
+            break;
+        case 'stargaze':
+            result = choose(['✧ A little lavender comet crosses the sky.','✦ Mochi discovered a constellation shaped like a fish.','☾ The moon is keeping an eye on your unfinished side quests.']);
+            break;
         case 'tea':
             result = choose(['☕ A virtual cup of lavender tea for you.', '☕ Tonight’s imaginary special: honey milk tea with a sprinkle of stars.', '☕ Tea break! Take a breath, stretch, and put the code aside for a moment.']);
             break;
@@ -437,7 +450,7 @@ function runCommand(raw) {
             petCat();
             break;
         case 'ls':
-            result = 'home/ projects/ toolbox/ about/ contact/ crystal-cat/ book-nook/';
+            result = 'home/ projects/ toolbox/ about/ playground/ contact/ crystal-cat/ book-nook/';
             break;
         case 'open': {
             const targets = {
@@ -446,12 +459,12 @@ function runCommand(raw) {
                 skills: 'skills.html',
                 toolbox: 'skills.html',
                 about: 'about.html',
-                contact: 'contact.html'
+                contact: 'contact.html', playground: 'playground.html'
             };
             if (Object.prototype.hasOwnProperty.call(targets, arg)) {
                 result = 'Opening ' + arg + '…';
                 setTimeout(() => travelTo(targets[arg]), 200)
-            } else result = 'Available pages: open home, open projects, open skills, open about, open contact.';
+            } else result = 'Available pages: open home, open projects, open skills, open about, open playground, open contact.';
             break
         }
         case 'theme':
@@ -625,6 +638,7 @@ let kittyTimer, heartTimer, bubbleTimer, petCount = 0;
 function petCat() {
     if (!kitty) return;
     petCount++;
+    window.dispatchEvent(new Event('mochi-pet'));
     kittyMessage.textContent = kittyLines[(petCount - 1) % kittyLines.length];
     kittyMessage.hidden = false;
     kittyMessage.classList.remove('leaving');
